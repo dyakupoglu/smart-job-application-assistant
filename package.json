@@ -1,0 +1,24 @@
+{
+    "name": "smart-job-application-assistant",
+    "version": "1.0.0",
+    "description": "Privacy-first Chrome extension for analyzing job descriptions and matching skills",
+    "private": true,
+    "scripts": {
+        "build": "node build.js",
+        "watch": "node build.js",
+        "clean": "rimraf dist"
+    },
+    "devDependencies": {
+        "@types/chrome": "^0.0.268",
+        "esbuild": "^0.27.2",
+        "rimraf": "^5.0.5",
+        "typescript": "^5.3.3"
+    },
+    "keywords": [
+        "chrome-extension",
+        "job-search",
+        "skill-matching"
+    ],
+    "author": "",
+    "license": "MIT"
+}
