@@ -3,7 +3,7 @@
  * Creates a floating panel with Shadow DOM showing match results
  */
 
-import { MatchResult } from "../types";
+import { MatchResult } from "./types";
 
 const OVERLAY_ID = "smart-job-assistant-overlay";
 const SHADOW_HOST_ID = "smart-job-assistant-shadow-host";
@@ -14,10 +14,11 @@ const SHADOW_HOST_ID = "smart-job-assistant-shadow-host";
 function createOverlayHTML(result: MatchResult): string {
   const { score, matchedSkills, missingSkills, breakdown } = result;
 
-  let scoreColor = "#ef4444";
-  if (score >= 80) scoreColor = "#22c55e";
-  else if (score >= 60) scoreColor = "#eab308";
-  else if (score >= 40) scoreColor = "#f97316";
+  // Determine score color
+  let scoreColor = "#ef4444"; // red
+  if (score >= 80) scoreColor = "#22c55e"; // green
+  else if (score >= 60) scoreColor = "#eab308"; // yellow
+  else if (score >= 40) scoreColor = "#f97316"; // orange
 
   return `
     <div id="${OVERLAY_ID}" class="overlay">
@@ -383,23 +384,30 @@ function createOverlayStyles(): string {
  * Creates and injects the overlay into the page using Shadow DOM
  */
 export function createOverlay(result: MatchResult): HTMLElement {
+  // Remove existing overlay if present
   removeOverlay();
 
+  // Create shadow host
   const shadowHost = document.createElement("div");
   shadowHost.id = SHADOW_HOST_ID;
 
+  // Attach shadow DOM
   const shadowRoot = shadowHost.attachShadow({ mode: "open" });
 
+  // Add styles
   const style = document.createElement("style");
   style.textContent = createOverlayStyles();
   shadowRoot.appendChild(style);
 
+  // Add overlay HTML
   const container = document.createElement("div");
   container.innerHTML = createOverlayHTML(result);
   shadowRoot.appendChild(container.firstElementChild!);
 
+  // Add to page
   document.body.appendChild(shadowHost);
 
+  // Attach event listeners
   attachEventListeners(shadowRoot);
 
   return shadowHost;
@@ -409,11 +417,13 @@ export function createOverlay(result: MatchResult): HTMLElement {
  * Attaches event listeners to overlay buttons
  */
 function attachEventListeners(shadowRoot: ShadowRoot): void {
+  // Close button
   const closeBtn = shadowRoot.getElementById("close-overlay");
   closeBtn?.addEventListener("click", () => {
     removeOverlay();
   });
 
+  // Minimize button
   const minimizeBtn = shadowRoot.getElementById("toggle-minimize");
   const overlay = shadowRoot.getElementById(OVERLAY_ID);
 

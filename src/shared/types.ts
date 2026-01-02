@@ -1,50 +1,118 @@
+/**
+ * Core Types for Smart Job Application Assistant
+ * v1: Skill matching and analysis
+ * v2: Job tracking (types prepared, not implemented)
+ */
+
+// ============================================================================
+// V1 TYPES (IMPLEMENTED)
+// ============================================================================
+
+/**
+ * Represents a single skill in the user's profile
+ */
 export interface Skill {
+  /** Canonical skill name (e.g., "TypeScript") */
   name: string;
+
+  /** Skill category (e.g., "Programming Languages", "Frameworks") */
   category: string;
+
+  /** Whether this is a required skill or nice-to-have */
   priority: "required" | "nice-to-have";
+
+  /** Proficiency level (for future use) */
   proficiency?: "beginner" | "intermediate" | "advanced" | "expert";
+
+  /** Alternative names/synonyms for matching (e.g., ["TS", "typescript"]) */
   synonyms?: string[];
 }
 
+/**
+ * User's complete skill profile
+ */
 export interface SkillProfile {
+  /** List of all skills */
   skills: Skill[];
+
+  /** Profile metadata */
   metadata: {
-    lastUpdated: string;
+    lastUpdated: string; // ISO timestamp
     version: string;
   };
 }
 
+/**
+ * Result of matching a single skill
+ */
 export interface SkillMatch {
+  /** The skill that was matched */
   skill: Skill;
+
+  /** Whether it was found in the job description */
   found: boolean;
+
+  /** Matched term(s) from the text (if found) */
   matchedTerms?: string[];
+
+  /** Number of times this skill was mentioned */
   occurrences?: number;
 }
 
+/**
+ * Complete matching results for a job description
+ */
 export interface MatchResult {
+  /** Overall match score (0-100) */
   score: number;
+
+  /** Skills that were found */
   matchedSkills: SkillMatch[];
+
+  /** Skills that were NOT found */
   missingSkills: SkillMatch[];
+
+  /** Breakdown by priority */
   breakdown: {
     requiredMatched: number;
     requiredTotal: number;
     niceToHaveMatched: number;
     niceToHaveTotal: number;
   };
-  analyzedAt: string;
+
+  /** Timestamp of analysis */
+  analyzedAt: string; // ISO timestamp
 }
 
+/**
+ * Storage key constants
+ */
 export const STORAGE_KEYS = {
   SKILL_PROFILE: "skillProfile",
   SETTINGS: "settings",
+  // V2: JOB_DATA will be added here
 } as const;
 
+/**
+ * Extension settings
+ */
 export interface ExtensionSettings {
+  /** Enable/disable automatic analysis on page load */
   autoAnalyze: boolean;
+
+  /** Enable/disable inline highlighting */
   enableHighlighting: boolean;
+
+  /** Highlight color for matched skills */
   highlightColor: string;
+
+  /** Show overlay by default */
   showOverlay: boolean;
 }
+
+// ============================================================================
+// V2 TYPES (NOT IMPLEMENTED - PREPARED FOR FUTURE)
+// ============================================================================
 
 /**
  * V2: Extracted job posting data

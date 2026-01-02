@@ -323,7 +323,7 @@ body {
 .modal {
   position: fixed;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   overflow: auto;
   top: 0;

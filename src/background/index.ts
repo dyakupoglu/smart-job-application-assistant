@@ -3,7 +3,7 @@
  * Handles extension lifecycle and storage initialization
  */
 
-import { SkillProfile, ExtensionSettings, STORAGE_KEYS } from "./types";
+import { SkillProfile, ExtensionSettings, STORAGE_KEYS } from "../shared/types";
 
 /**
  * Default skill profile to initialize storage

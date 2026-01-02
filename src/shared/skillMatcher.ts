@@ -3,7 +3,7 @@
  * Handles skill normalization, synonym matching, and score calculation
  */
 
-import { Skill, SkillProfile, SkillMatch, MatchResult } from "../types";
+import { Skill, SkillProfile, SkillMatch, MatchResult } from "./types";
 
 /**
  * Normalizes text for matching (lowercase, trim, remove special chars)

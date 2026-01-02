@@ -3,11 +3,11 @@
  * Main orchestrator for job description analysis
  */
 
-import { SkillProfile, ExtensionSettings, STORAGE_KEYS } from "./types";
-import { TextExtractor } from "./utils/textExtractor";
-import { SkillMatcher } from "./utils/skillMatcher";
-import { Overlay } from "./ui/overlay";
-import { Highlighter } from "./ui/highlighter";
+import { SkillProfile, ExtensionSettings, STORAGE_KEYS } from "../shared/types";
+import { TextExtractor } from "../shared/textExtractor";
+import { SkillMatcher } from "../shared/skillMatcher";
+import { Overlay } from "../shared/overlay";
+import { Highlighter } from "../shared/highlighter";
 
 /**
  * Loads skill profile from storage
@@ -48,6 +48,7 @@ async function loadSettings(): Promise<ExtensionSettings> {
 async function analyzeJobPage(): Promise<void> {
   console.log("[Smart Job Assistant] Starting job analysis...");
 
+  // Load skill profile
   const profile = await loadSkillProfile();
   if (!profile || profile.skills.length === 0) {
     console.warn("[Smart Job Assistant] No skill profile found. Please configure your skills.");
@@ -55,8 +56,10 @@ async function analyzeJobPage(): Promise<void> {
     return;
   }
 
+  // Load settings
   const settings = await loadSettings();
 
+  // Extract job description
   const jobText = TextExtractor.extractJobDescription();
   if (!jobText) {
     console.warn("[Smart Job Assistant] Could not extract job description from page.");
@@ -65,6 +68,7 @@ async function analyzeJobPage(): Promise<void> {
 
   console.log(`[Smart Job Assistant] Extracted ${jobText.length} characters of job text`);
 
+  // Analyze against skill profile
   const result = SkillMatcher.analyzeJobDescription(jobText, profile);
 
   console.log("[Smart Job Assistant] Analysis complete:", {
@@ -73,10 +77,12 @@ async function analyzeJobPage(): Promise<void> {
     missing: result.missingSkills.length,
   });
 
+  // Show overlay
   if (settings.showOverlay) {
     Overlay.createOverlay(result);
   }
 
+  // Highlight matched skills
   if (settings.enableHighlighting && result.matchedSkills.length > 0) {
     const container = TextExtractor.getJobDescriptionContainer();
     if (container) {
@@ -115,6 +121,7 @@ function showNoProfileMessage(): void {
 
   document.body.appendChild(message);
 
+  // Auto-remove after 5 seconds
   setTimeout(() => message.remove(), 5000);
 }
 
@@ -124,17 +131,21 @@ function showNoProfileMessage(): void {
 function init(): void {
   console.log("[Smart Job Assistant] Content script initialized");
 
+  // Detect platform
   const platform = TextExtractor.detectPlatform(window.location.hostname);
   console.log("[Smart Job Assistant] Detected platform:", platform || "unknown");
 
+  // Wait for page to be fully loaded
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", async () => {
       const settings = await loadSettings();
       if (settings.autoAnalyze) {
+        // Small delay to ensure dynamic content is loaded
         setTimeout(analyzeJobPage, 1000);
       }
     });
   } else {
+    // Already loaded
     loadSettings().then((settings) => {
       if (settings.autoAnalyze) {
         setTimeout(analyzeJobPage, 1000);
@@ -148,7 +159,7 @@ function init(): void {
       analyzeJobPage()
         .then(() => sendResponse({ success: true }))
         .catch((error) => sendResponse({ success: false, error: error.message }));
-      return true;
+      return true; // Keep channel open for async response
     }
 
     if (message.type === "TOGGLE_OVERLAY") {
@@ -169,4 +180,5 @@ function init(): void {
   });
 }
 
+// Start the extension
 init();

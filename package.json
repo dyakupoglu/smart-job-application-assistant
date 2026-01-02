@@ -4,8 +4,8 @@
     "description": "Privacy-first Chrome extension for analyzing job descriptions and matching skills",
     "private": true,
     "scripts": {
-        "build": "node build.js",
-        "watch": "node build.js",
+        "build": "node scripts/build.js",
+        "watch": "node scripts/build.js --watch",
         "clean": "rimraf dist"
     },
     "devDependencies": {

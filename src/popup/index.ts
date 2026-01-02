@@ -3,7 +3,7 @@
  * Handles the extension popup UI and user interactions
  */
 
-import { Skill, SkillProfile, ExtensionSettings, STORAGE_KEYS } from "./types";
+import { Skill, SkillProfile, ExtensionSettings, STORAGE_KEYS } from "../shared/types";
 
 // States
 let currentProfile: SkillProfile | null = null;
